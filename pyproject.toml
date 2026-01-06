@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "africa-disease-tracker"
+version = "1.0.0"
+description = "Comprehensive disease tracking dashboard for Africa with classical epidemiological visualizations"
+authors = [{name = "Africa Disease Tracker Team"}]
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "streamlit>=1.31.0",
+    "pandas>=2.0.0",
+    "plotly>=5.18.0",
+    "requests>=2.31.0",
+    "numpy>=1.24.0",
+]
+
+[tool.setuptools]
+packages = ["app"]
