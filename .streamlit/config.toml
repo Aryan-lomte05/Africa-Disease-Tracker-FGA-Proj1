@@ -3,10 +3,19 @@ headless = true
 port = 8501
 enableCORS = false
 enableXsrfProtection = true
+maxUploadSize = 200
 
 [browser]
 gatherUsageStats = false
 serverAddress = "0.0.0.0"
+
+[client]
+showErrorDetails = false
+toolbarMode = "minimal"
+
+[runner]
+magicEnabled = true
+fastReruns = true
 
 [theme]
 primaryColor = "#667eea"
@@ -14,3 +23,7 @@ backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F5F7FA"
 textColor = "#263238"
 font = "sans serif"
+
+[ui]
+hideTopBar = false
+hideSidebarNav = false
