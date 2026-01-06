@@ -91,7 +91,7 @@ def generate_demographic_data(total_cases, country_code):
     }
 
 def create_custom_css():
-    """Generate custom CSS for beautiful Streamlit styling"""
+    """Generate custom CSS for beautiful Streamlit styling with mobile responsiveness"""
     return """
     <style>
     /* Import Google Fonts */
@@ -105,7 +105,14 @@ def create_custom_css():
     /* Main container */
     .main {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 2rem;
+        padding: 1rem;
+    }
+    
+    /* Mobile-first: increase padding on larger screens */
+    @media (min-width: 768px) {
+        .main {
+            padding: 2rem;
+        }
     }
     
     /* Sidebar */
@@ -118,28 +125,59 @@ def create_custom_css():
         color: white !important;
     }
     
-    /* Headers */
+    /* Mobile: Collapsible sidebar */
+    @media (max-width: 768px) {
+        [data-testid="stSidebar"] {
+            min-width: 100%;
+        }
+    }
+    
+    /* Headers - Responsive font sizes */
     h1 {
         color: white;
         font-weight: 700;
         text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
         margin-bottom: 1rem;
+        font-size: 1.75rem;
+    }
+    
+    @media (min-width: 768px) {
+        h1 {
+            font-size: 2.5rem;
+        }
     }
     
     h2, h3 {
         color: white;
         font-weight: 600;
         margin-top: 1.5rem;
+        font-size: 1.25rem;
     }
     
-    /* Cards */
+    @media (min-width: 768px) {
+        h2 {
+            font-size: 1.75rem;
+        }
+        h3 {
+            font-size: 1.5rem;
+        }
+    }
+    
+    /* Cards - Mobile responsive */
     .metric-card {
         background: rgba(255, 255, 255, 0.95);
         border-radius: 12px;
-        padding: 1.5rem;
+        padding: 1rem;
         box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        margin: 1rem 0;
+        margin: 0.5rem 0;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    @media (min-width: 768px) {
+        .metric-card {
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
     }
     
     .metric-card:hover {
@@ -147,45 +185,140 @@ def create_custom_css():
         box-shadow: 0 8px 12px rgba(0,0,0,0.2);
     }
     
-    /* Buttons */
+    /* Buttons - Touch-friendly on mobile */
     .stButton > button {
         background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
         color: white;
         border: none;
         border-radius: 8px;
-        padding: 0.75rem 2rem;
+        padding: 0.75rem 1.5rem;
         font-weight: 600;
         transition: transform 0.2s ease;
+        min-height: 44px; /* Touch-friendly size */
+        width: 100%;
+    }
+    
+    @media (min-width: 768px) {
+        .stButton > button {
+            width: auto;
+            padding: 0.75rem 2rem;
+        }
     }
     
     .stButton > button:hover {
         transform: scale(1.05);
     }
     
-    /* Select boxes */
+    /* Select boxes - Mobile optimized */
     .stSelectbox > div > div {
         background: white;
         border-radius: 8px;
+        min-height: 44px;
     }
     
-    /* Metrics */
+    /* Metrics - Responsive sizing */
     [data-testid="stMetricValue"] {
-        font-size: 2rem;
+        font-size: 1.5rem;
         font-weight: 700;
         color: #667eea;
+    }
+    
+    @media (min-width: 768px) {
+        [data-testid="stMetricValue"] {
+            font-size: 2rem;
+        }
+    }
+    
+    /* Metric labels */
+    [data-testid="stMetricLabel"] {
+        font-size: 0.875rem;
+    }
+    
+    @media (min-width: 768px) {
+        [data-testid="stMetricLabel"] {
+            font-size: 1rem;
+        }
     }
     
     /* Info boxes */
     .stAlert {
         border-radius: 12px;
         border-left: 4px solid #4CAF50;
+        margin: 1rem 0;
+        padding: 1rem;
     }
     
-    /* Plotly charts */
+    /* Plotly charts - Responsive */
     .js-plotly-plot {
         border-radius: 12px;
         overflow: hidden;
         box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        width: 100% !important;
+        height: auto !important;
+    }
+    
+    /* Mobile: Smaller chart height */
+    @media (max-width: 768px) {
+        .js-plotly-plot .plot-container {
+            max-height: 400px;
+        }
+    }
+    
+    /* Tabs - Touch-friendly */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    
+    .stTabs [data-baseweb="tab"] {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+        min-height: 44px;
+    }
+    
+    @media (min-width: 768px) {
+        .stTabs [data-baseweb="tab"] {
+            font-size: 1rem;
+            padding: 1rem 1.5rem;
+        }
+    }
+    
+    /* Columns - Stack on mobile */
+    @media (max-width: 768px) {
+        [data-testid="column"] {
+            width: 100% !important;
+            margin-bottom: 1rem;
+        }
+    }
+    
+    /* Dataframe - Horizontal scroll on mobile */
+    .stDataFrame {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    @media (max-width: 768px) {
+        .stDataFrame {
+            font-size: 0.75rem;
+        }
+    }
+    
+    /* Expander - Better mobile spacing */
+    .streamlit-expanderHeader {
+        font-size: 1rem;
+        padding: 1rem;
+    }
+    
+    /* Slider - Touch-friendly */
+    .stSlider {
+        padding: 1rem 0;
+    }
+    
+    /* Download button - Full width on mobile */
+    @media (max-width: 768px) {
+        .stDownloadButton > button {
+            width: 100%;
+        }
     }
     
     /* Animations */
@@ -196,6 +329,86 @@ def create_custom_css():
     
     .element-container {
         animation: fadeIn 0.5s ease-in-out;
+    }
+    
+    /* Footer text - Responsive */
+    .footer-text {
+        font-size: 0.875rem;
+        text-align: center;
+        padding: 1rem;
+    }
+    
+    @media (min-width: 768px) {
+        .footer-text {
+            font-size: 1rem;
+            padding: 2rem;
+        }
+    }
+    
+    /* Inspirational box - Mobile responsive */
+    .inspiration-box {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-align: center;
+        color: white;
+        margin: 1rem 0;
+    }
+    
+    @media (min-width: 768px) {
+        .inspiration-box {
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+    }
+    
+    .inspiration-box h3 {
+        margin: 0;
+        color: white !important;
+        font-size: 1.25rem;
+    }
+    
+    @media (min-width: 768px) {
+        .inspiration-box h3 {
+            font-size: 1.5rem;
+        }
+    }
+    
+    .inspiration-box p {
+        margin-top: 1rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    
+    @media (min-width: 768px) {
+        .inspiration-box p {
+            font-size: 1.1rem;
+        }
+    }
+    
+    /* Ensure images are responsive */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    /* Touch feedback for interactive elements */
+    @media (hover: none) and (pointer: coarse) {
+        button:active,
+        .stButton > button:active {
+            transform: scale(0.95);
+        }
+    }
+    
+    /* Improve readability on small screens */
+    @media (max-width: 480px) {
+        body {
+            font-size: 14px;
+        }
+        
+        .main {
+            padding: 0.5rem;
+        }
     }
     </style>
     """
